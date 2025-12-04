@@ -6,8 +6,34 @@
 
 generator client {
   provider = "prisma-client"
+  output   = "../src/generated"
 }
 
 datasource db {
   provider = "postgresql"
 }
+
+model users {
+  id        String   @id @default(uuid()) @db.VarChar(255)
+  username  String   @db.VarChar(255)
+  email     String   @db.VarChar(255)
+  password  String   @db.VarChar(255)
+
+  profile   profile?
+}
+
+
+model profile {
+  id         String    @id @default(uuid()) @db.VarChar(255)
+  user_id    String    @unique @db.VarChar(255)
+  full_name  String?   @db.VarChar(255)
+  birth_date DateTime? @db.Date
+  gender     String?   @db.VarChar(255)
+  height_cm  Int?      @db.Integer
+  note       String?   @db.Text
+  updated_at DateTime? @db.Timestamp(0)
+
+
+  user users @relation(fields: [user_id], references: [id])
+}
+
